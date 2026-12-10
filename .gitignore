@@ -1,0 +1,11 @@
+.DS_Store
+app/build/
+
+# reference material from MEK.txt (research only, not redistributable)
+refs/contact-sheet-40-works.png
+refs/landscape.webp
+refs/martyr-plate.webp
+refs/mektxt-home-ui.png
+refs/red-blue-icon.webp
+refs/textmode-cathedral.webp
+refs/x-banner.jpg
