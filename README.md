@@ -77,3 +77,9 @@ MEK.txt 的设计系统源码带有 “not licensed for reuse” 声明，因此
 - `refs/` 里的图仅作研究记录，不用于再分发。
 
 研究与重建：见 `ui/UI-SPEC.md` 第 9 节「与原创的差异」。
+
+## 许可
+
+- 本项目代码与文档：MIT（见 `LICENSE`）
+- 字体：Fusion Pixel，SIL OFL 1.1（见 `app/Resources/OFL.txt`）
+- `refs/` 中来自 MEK.txt 的原作与站点截图不在仓库内，也不随本项目分发
