@@ -363,8 +363,7 @@ final class ConfirmOverlay: NSView {
         super.init(frame: .zero)
         self.onResult = onResult
 
-        card.title = "未保存的更改"
-        card.subtitle = "UNSAVED"
+        card.title = "Unsaved Changes"
         card.right = "[Esc]"
         card.fill = Theme.palette.surface
         card.frame = NSRect(x: 0, y: 0, width: Self.cardSize.width, height: Self.cardSize.height)

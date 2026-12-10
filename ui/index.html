@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="miner">
+<html lang="en" data-theme="miner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PIXEL DESK · 像素档案台</title>
+<title>PIXEL DESK · Pixel archive desk</title>
 <link rel="stylesheet" href="mek-ui.css">
 </head>
 <body>
@@ -16,50 +16,50 @@
     <span class="path">C:\ARCHIVE\INDEX.MEK</span>
     <span class="spacer"></span>
     <span class="path">v0.1 · 12PX</span>
-    <span class="win"><span title="最小化">_</span><span title="最大化">□</span><span title="关闭">×</span></span>
+    <span class="win"><span title="Minimize">_</span><span title="Maximize">□</span><span title="Close">×</span></span>
   </header>
 
   <!-- menu bar -->
-  <nav class="menubar" aria-label="主菜单">
+  <nav class="menubar" aria-label="Main menu">
     <div class="menu-wrap">
-      <button class="menu-btn" data-menu="file" aria-expanded="false">文件</button>
+      <button class="menu-btn" data-menu="file" aria-expanded="false">File</button>
       <div class="menu px" id="file">
-        <button data-act="new">新建条目 <span class="kbd">[N]</span></button>
-        <button data-act="open">打开档案… <span class="kbd">[O]</span></button>
+        <button data-act="new">New entry <span class="kbd">[N]</span></button>
+        <button data-act="open">Open archive… <span class="kbd">[O]</span></button>
         <div class="sep"></div>
-        <button data-act="save">保存 <span class="kbd">[S]</span></button>
-        <button data-act="export">导出为 PNG <span class="kbd">[E]</span></button>
+        <button data-act="save">Save <span class="kbd">[S]</span></button>
+        <button data-act="export">Export as PNG <span class="kbd">[E]</span></button>
         <div class="sep"></div>
-        <button class="danger" data-act="quit">退出 <span class="kbd">[Q]</span></button>
+        <button class="danger" data-act="quit">Quit <span class="kbd">[Q]</span></button>
       </div>
     </div>
     <div class="menu-wrap">
-      <button class="menu-btn" data-menu="edit" aria-expanded="false">编辑</button>
+      <button class="menu-btn" data-menu="edit" aria-expanded="false">Edit</button>
       <div class="menu px" id="edit">
-        <button data-act="undo">撤销 <span class="kbd">[Z]</span></button>
-        <button data-act="redo">重做 <span class="kbd">[Y]</span></button>
+        <button data-act="undo">Undo <span class="kbd">[Z]</span></button>
+        <button data-act="redo">Redo <span class="kbd">[Y]</span></button>
         <div class="sep"></div>
-        <button data-act="dupe">复制条目</button>
-        <button data-act="delete">删除条目 <span class="kbd">[Del]</span></button>
+        <button data-act="dupe">Duplicate entry</button>
+        <button data-act="delete">Delete entry <span class="kbd">[Del]</span></button>
       </div>
     </div>
     <div class="menu-wrap">
-      <button class="menu-btn" data-menu="view" aria-expanded="false">视图</button>
+      <button class="menu-btn" data-menu="view" aria-expanded="false">View</button>
       <div class="menu px" id="view">
-        <button data-act="grid">显示像素网格 <span class="kbd">[G]</span></button>
-        <button data-act="dither">抖动填充 <span class="kbd">[D]</span></button>
-        <button data-act="stats">状态栏 <span class="kbd">[T]</span></button>
+        <button data-act="grid">Show pixel grid <span class="kbd">[G]</span></button>
+        <button data-act="dither">Dither fill <span class="kbd">[D]</span></button>
+        <button data-act="stats">Status bar <span class="kbd">[T]</span></button>
       </div>
     </div>
-    <button class="menu-btn" data-act="help">帮助 <span class="kbd">[F1]</span></button>
+    <button class="menu-btn" data-act="help">Help <span class="kbd">[F1]</span></button>
     <span class="spacer"></span>
-    <span class="dim">配色</span>
-    <div class="themes" role="group" aria-label="配色">
-      <button data-theme="miner" aria-pressed="true">矿工</button>
-      <button data-theme="byzantine" aria-pressed="false">拜占庭</button>
-      <button data-theme="gameboy" aria-pressed="false">游戏机</button>
-      <button data-theme="spectrum" aria-pressed="false">光谱</button>
-      <button data-theme="paper" aria-pressed="false">纸本</button>
+    <span class="dim">Theme</span>
+    <div class="themes" role="group" aria-label="Theme">
+      <button data-theme="miner" aria-pressed="true">Miner</button>
+      <button data-theme="byzantine" aria-pressed="false">Byzantine</button>
+      <button data-theme="gameboy" aria-pressed="false">Gameboy</button>
+      <button data-theme="spectrum" aria-pressed="false">Spectrum</button>
+      <button data-theme="paper" aria-pressed="false">Paper</button>
     </div>
   </nav>
 
@@ -69,17 +69,17 @@
     <aside class="col left">
       <section class="px panel">
         <div class="inner">
-          <div class="bar"><span>档案库</span><span class="sub">ARCHIVE</span><i class="spine"></i><a class="end" href="#" data-act="rand">[R]</a></div>
+          <div class="bar"><span>Archive</span><span class="sub">ARCHIVE</span><i class="spine"></i><a class="end" href="#" data-act="rand">[R]</a></div>
           <div class="rows" id="nav">
-            <div class="row" aria-selected="true"><span>全部条目</span><span class="n">40</span></div>
-            <div class="row"><span>圣像</span><span class="n">12</span></div>
-            <div class="row"><span>风景</span><span class="n">8</span></div>
-            <div class="row"><span>字体</span><span class="n">7</span></div>
-            <div class="row"><span>文字模式</span><span class="n">5</span></div>
-            <div class="row"><span>速写</span><span class="n">8</span></div>
+            <div class="row" aria-selected="true"><span>All entries</span><span class="n">40</span></div>
+            <div class="row"><span>Icons</span><span class="n">12</span></div>
+            <div class="row"><span>Landscapes</span><span class="n">8</span></div>
+            <div class="row"><span>Type</span><span class="n">7</span></div>
+            <div class="row"><span>Text mode</span><span class="n">5</span></div>
+            <div class="row"><span>Sketches</span><span class="n">8</span></div>
           </div>
           <div class="rule dashed"></div>
-          <div class="dim" style="margin:2px 0 4px">最近打开</div>
+          <div class="dim" style="margin:2px 0 4px">Recently opened</div>
           <div class="rows">
             <div class="row"><span>Chapter00.txt</span><span class="n">24</span></div>
             <div class="row"><span>Chromostereopsis</span><span class="n">24</span></div>
@@ -88,19 +88,19 @@
             <div class="row"><span>Landscape Expl.</span><span class="n">22</span></div>
             <div class="row"><span>AORTA Doodles</span><span class="n">23</span></div>
           </div>
-          <p class="dim" style="margin:auto 0 0">共 40 条 · 最近更新 2026-10-27</p>
+          <p class="dim" style="margin:auto 0 0">40 entries · last updated 2026-10-27</p>
         </div>
       </section>
 
       <section class="px panel fixed">
         <div class="inner">
-          <div class="bar"><span>存储</span><span class="sub">DISK A:</span><i class="spine"></i></div>
+          <div class="bar"><span>Storage</span><span class="sub">DISK A:</span><i class="spine"></i></div>
           <div class="stack">
             <div class="meter"><span class="track"><i class="fill" style="--v:62%"></i></span><b>62%</b></div>
-            <div class="flex dim"><span>已用 124K / 200K</span><span class="spacer" style="flex:1"></span><span>区块 3</span></div>
+            <div class="flex dim"><span>Used 124K / 200K</span><span class="spacer" style="flex:1"></span><span>Blocks 3</span></div>
             <div class="rule dashed"></div>
-            <div class="flex"><span class="dim">配色</span><span class="spacer" style="flex:1"></span><span class="accent-t side-theme">矿工 / MINER</span></div>
-            <div class="flex"><span class="dim">像素</span><span class="spacer" style="flex:1"></span><span>1 ×</span></div>
+            <div class="flex"><span class="dim">Theme</span><span class="spacer" style="flex:1"></span><span class="accent-t side-theme">MINER</span></div>
+            <div class="flex"><span class="dim">Pixels</span><span class="spacer" style="flex:1"></span><span>1 ×</span></div>
           </div>
         </div>
       </section>
@@ -110,82 +110,82 @@
     <main class="col">
       <section class="px panel">
         <div class="inner">
-          <div class="tabs" role="tablist" aria-label="视图">
-            <button class="tab" role="tab" aria-selected="true" data-tab="edit">编辑 <span class="kbd">[1]</span></button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="plate">图版 <span class="kbd">[2]</span></button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="log">日志 <span class="kbd">[3]</span></button>
+          <div class="tabs" role="tablist" aria-label="Views">
+            <button class="tab" role="tab" aria-selected="true" data-tab="edit">Edit <span class="kbd">[1]</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="plate">Plates <span class="kbd">[2]</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="log">Log <span class="kbd">[3]</span></button>
           </div>
 
           <!-- edit -->
           <div class="tab-panel on" id="tab-edit" role="tabpanel">
-            <div class="bar"><span>条目</span><span class="sub">ENTRY 001</span><i class="spine"></i><span class="end bad-t">未保存</span></div>
+            <div class="bar"><span>Entry</span><span class="sub">ENTRY 001</span><i class="spine"></i><span class="end bad-t">Unsaved</span></div>
 
             <label class="px field dx">
-              <span class="flabel">标题</span>
-              <input value="圣卢修斯·安条克">
+              <span class="flabel">Title</span>
+              <input value="St Lucius of Antioch">
             </label>
 
             <div class="grid2 mt2">
               <label class="px field dx">
-                <span class="flabel">日期</span>
+                <span class="flabel">Date</span>
                 <input value="AD 174">
               </label>
               <label class="px field dx">
-                <span class="flabel">分类</span>
-                <select><option>圣像</option><option>风景</option><option>字体</option><option>文字模式</option></select>
+                <span class="flabel">Category</span>
+                <select><option>Icons</option><option>Landscapes</option><option>Type</option><option>Text mode</option></select>
               </label>
             </div>
 
             <label class="px field dx mt2">
-              <span class="flabel">副标题</span>
+              <span class="flabel">Subtitle</span>
               <input value="She Casted Red and Blue Shadows">
             </label>
 
             <label class="px field area dx mt2">
-              <span class="flabel" style="top:-7px">备注</span>
-              <textarea>4 月 12 日，鞭刑。失血 1 升。体温 104°F。
-4 月 14 日，铁钩。失血 0.8 升。
-4 月 17 日，十字架。失血 3 升，死于 3:06 PM，失血 68%。</textarea>
+              <span class="flabel" style="top:-7px">Notes</span>
+              <textarea>April 12, flogging. Blood loss 1 L. Body temperature 104°F.
+April 14, iron hooks. Blood loss 0.8 L.
+April 17, the cross. Blood loss 3 L, died at 3:06 PM, 68% blood lost.</textarea>
             </label>
 
             <div class="flex mt3" style="flex-wrap:wrap;gap:12px">
-              <label class="check"><input type="checkbox" checked><span class="box"></span>抖动填充</label>
-              <label class="check"><input type="checkbox" checked><span class="box"></span>像素网格</label>
-              <label class="check"><input type="checkbox"><span class="box"></span>扫描线</label>
-              <label class="check"><input type="checkbox" disabled><span class="box"></span>反色预览</label>
+              <label class="check"><input type="checkbox" checked><span class="box"></span>Dither fill</label>
+              <label class="check"><input type="checkbox" checked><span class="box"></span>Pixel grid</label>
+              <label class="check"><input type="checkbox"><span class="box"></span>Scanlines</label>
+              <label class="check"><input type="checkbox" disabled><span class="box"></span>Invert preview</label>
             </div>
 
             <div class="flex mt3" style="gap:16px;flex-wrap:wrap">
-              <label class="switch"><input type="checkbox" checked><span class="track"></span>自动保存</label>
-              <label class="check radio"><input type="radio" name="mode" checked><span class="box"></span>1 位</label>
-              <label class="check radio"><input type="radio" name="mode"><span class="box"></span>4 色</label>
-              <label class="check radio"><input type="radio" name="mode"><span class="box"></span>16 色</label>
+              <label class="switch"><input type="checkbox" checked><span class="track"></span>Autosave</label>
+              <label class="check radio"><input type="radio" name="mode" checked><span class="box"></span>1-bit</label>
+              <label class="check radio"><input type="radio" name="mode"><span class="box"></span>4 colors</label>
+              <label class="check radio"><input type="radio" name="mode"><span class="box"></span>16 colors</label>
             </div>
 
-            <div class="bar" style="margin-top:14px"><span>修订</span><span class="sub">REVISIONS</span><i class="spine"></i><span class="end">3 条</span></div>
+            <div class="bar" style="margin-top:14px"><span>Revisions</span><span class="sub">REVISIONS</span><i class="spine"></i><span class="end">3 entries</span></div>
             <table class="data">
-              <thead><tr><th>版本</th><th>日期</th><th>说明</th></tr></thead>
+              <thead><tr><th>Version</th><th>Date</th><th>Note</th></tr></thead>
               <tbody>
-                <tr><td>v0.3</td><td>2026-11-14</td><td>加入抖动档位</td></tr>
-                <tr><td>v0.2</td><td>2026-11-02</td><td>改为三栏布局</td></tr>
-                <tr aria-selected="true"><td>v0.1</td><td>2026-10-21</td><td>初版</td></tr>
+                <tr><td>v0.3</td><td>2026-11-14</td><td>Added dither levels</td></tr>
+                <tr><td>v0.2</td><td>2026-11-02</td><td>Switched to three-column layout</td></tr>
+                <tr aria-selected="true"><td>v0.1</td><td>2026-10-21</td><td>First version</td></tr>
               </tbody>
             </table>
 
             <div class="footbar">
-              <span class="dim" style="margin-right:auto">最后保存 22:41 · 扇区 03</span>
-              <button class="btn px dx" data-act="reset">重置</button>
-              <button class="btn px dx" data-act="export">导出</button>
-              <button class="btn px dx danger" data-act="delete">删除…</button>
-              <button class="btn px dx primary" data-act="save">保存 <span class="kbd">[S]</span></button>
+              <span class="dim" style="margin-right:auto">Last saved 22:41 · sector 03</span>
+              <button class="btn px dx" data-act="reset">Reset</button>
+              <button class="btn px dx" data-act="export">Export</button>
+              <button class="btn px dx danger" data-act="delete">Delete…</button>
+              <button class="btn px dx primary" data-act="save">Save <span class="kbd">[S]</span></button>
             </div>
           </div>
 
           <!-- plate -->
           <div class="tab-panel" id="tab-plate" role="tabpanel">
-            <div class="bar"><span>图版</span><span class="sub">PLATE 01 / 4</span><i class="spine"></i><span class="end">fig. 1–5</span></div>
+            <div class="bar"><span>Plates</span><span class="sub">PLATE 01 / 4</span><i class="spine"></i><span class="end">fig. 1–5</span></div>
             <table class="data">
-              <thead><tr><th>作品</th><th>年份</th><th class="num">色调</th></tr></thead>
+              <thead><tr><th>Work</th><th>Year</th><th class="num">Tone</th></tr></thead>
               <tbody>
                 <tr><td>Their Eyes are Often the Same</td><td>2025</td><td class="num">1 bit</td></tr>
                 <tr><td>Chromostereopsis Explorations</td><td>2024</td><td class="num">3</td></tr>
@@ -199,28 +199,28 @@
                 <tr><td>Woodblocks</td><td>2022</td><td class="num">6</td></tr>
               </tbody>
             </table>
-            <p class="dim mt2">↑ ↓ 选择 · Enter 打开 · [F] 全屏预览</p>
+            <p class="dim mt2">↑ ↓ select · Enter open · [F] fullscreen preview</p>
           </div>
 
           <!-- log -->
           <div class="tab-panel" id="tab-log" role="tabpanel">
-            <div class="bar"><span>日志</span><span class="sub">SYSLOG</span><i class="spine"></i><span class="end">4 条</span></div>
-            <pre class="dim" style="line-height:20px;margin:0;white-space:pre-wrap">22:41  <span class="accent-t">OK</span>   加载 INK.MEK / 调色板 9 色
-22:41  <span class="accent-t">OK</span>   字体挂载 FUSION PIXEL 12
-22:42  <span class="good-t">SAVE</span> 条目 001 写入扇区 03
-22:42  <span class="bad-t">WARN</span> 扫描线需要重绘 1 帧</pre>
+            <div class="bar"><span>Log</span><span class="sub">SYSLOG</span><i class="spine"></i><span class="end">4 entries</span></div>
+            <pre class="dim" style="line-height:20px;margin:0;white-space:pre-wrap">22:41  <span class="accent-t">OK</span>   loaded INK.MEK / 9-color palette
+22:41  <span class="accent-t">OK</span>   font mounted FUSION PIXEL 12
+22:42  <span class="good-t">SAVE</span> entry 001 written to sector 03
+22:42  <span class="bad-t">WARN</span> scanlines need a 1-frame redraw</pre>
           </div>
         </div>
       </section>
 
       <section class="px panel auto">
         <div class="inner">
-          <div class="bar"><span>注记</span><span class="sub">NOTES</span><i class="spine"></i><span class="end">fig. 1–5</span></div>
-          <p class="note">档案台把每条作品当成一件藏品：标题、日期、色调与失血数据都是元数据，不属于画面。右栏的色阶与标签决定导出时的抖动档位。</p>
+          <div class="bar"><span>Notes</span><span class="sub">NOTES</span><i class="spine"></i><span class="end">fig. 1–5</span></div>
+          <p class="note">The archive desk treats every work as a holding: title, date, tone, and blood-loss figures are all metadata, not part of the image. The tone levels and tags in the right column determine the dither level used on export.</p>
           <dl class="kv">
-            <dt>来源</dt><dd>St Lucius of Antioch · AD 174</dd>
-            <dt>载体</dt><dd>1-bit 像素 · 62 阶网点</dd>
-            <dt>授权</dt><dd>研究用途 · 不随包分发</dd>
+            <dt>Source</dt><dd>St Lucius of Antioch · AD 174</dd>
+            <dt>Medium</dt><dd>1-bit pixels · 62-step dither</dd>
+            <dt>License</dt><dd>Research use · not distributed with the bundle</dd>
           </dl>
         </div>
       </section>
@@ -230,50 +230,50 @@
     <aside class="col right">
       <section class="px panel">
         <div class="inner">
-          <div class="bar"><span>检视</span><span class="sub">INSPECT</span><i class="spine"></i></div>
+          <div class="bar"><span>Inspect</span><span class="sub">INSPECT</span><i class="spine"></i></div>
 
-          <div class="flex"><span class="dim">条目</span><span style="flex:1"></span><span>40</span></div>
-          <div class="flex"><span class="dim">像素</span><span style="flex:1"></span><span>1,024</span></div>
-          <div class="flex"><span class="dim">墨色</span><span style="flex:1"></span><span>9</span></div>
+          <div class="flex"><span class="dim">Entries</span><span style="flex:1"></span><span>40</span></div>
+          <div class="flex"><span class="dim">Pixels</span><span style="flex:1"></span><span>1,024</span></div>
+          <div class="flex"><span class="dim">Inks</span><span style="flex:1"></span><span>9</span></div>
 
           <div class="rule"></div>
 
-          <div class="bar" style="margin-bottom:6px"><span>显示</span><i class="spine"></i></div>
+          <div class="bar" style="margin-bottom:6px"><span>Display</span><i class="spine"></i></div>
           <div class="stack" style="gap:6px">
-            <label class="check"><input type="checkbox" checked><span class="box"></span>像素网格</label>
-            <label class="check"><input type="checkbox" checked><span class="box"></span>抖动填充</label>
-            <label class="check"><input type="checkbox"><span class="box"></span>扫描线</label>
+            <label class="check"><input type="checkbox" checked><span class="box"></span>Pixel grid</label>
+            <label class="check"><input type="checkbox" checked><span class="box"></span>Dither fill</label>
+            <label class="check"><input type="checkbox"><span class="box"></span>Scanlines</label>
           </div>
 
           <div class="rule"></div>
 
-          <div class="bar" style="margin-bottom:6px"><span>色阶</span><i class="spine"></i></div>
+          <div class="bar" style="margin-bottom:6px"><span>Levels</span><i class="spine"></i></div>
           <div class="range"><input type="range" min="2" max="16" value="8" id="levels"><output>8</output></div>
 
           <div class="rule"></div>
 
-          <div class="bar" style="margin-bottom:6px"><span>标签</span><i class="spine"></i></div>
+          <div class="bar" style="margin-bottom:6px"><span>Tags</span><i class="spine"></i></div>
           <div class="tags">
-            <span class="tag accent">圣像</span>
-            <span class="tag">红蓝</span>
+            <span class="tag accent">Icons</span>
+            <span class="tag">Red–blue</span>
             <span class="tag">AD 174</span>
-            <span class="tag">档案</span>
+            <span class="tag">Archive</span>
           </div>
 
           <div class="rule"></div>
 
           <div class="meter"><span class="track"><i class="fill" style="--v:62%"></i></span><b>62%</b></div>
-          <p class="dim" style="margin-top:4px">本次编辑完成度</p>
+          <p class="dim" style="margin-top:4px">Edit completion</p>
 
           <div class="flex mt3">
-            <button class="btn px dx" data-act="reset">重置</button>
-            <button class="btn px dx primary" data-act="apply">应用</button>
+            <button class="btn px dx" data-act="reset">Reset</button>
+            <button class="btn px dx primary" data-act="apply">Apply</button>
           </div>
 
           <div class="rule"></div>
-          <div class="bar"><span>预览</span><span class="sub">PREVIEW</span><i class="spine"></i><span class="end">1×</span></div>
+          <div class="bar"><span>Preview</span><span class="sub">PREVIEW</span><i class="spine"></i><span class="end">1×</span></div>
           <div class="dither-bar"><i class="d25"></i><i class="d50"></i><i class="d75"></i><i class="d100"></i></div>
-          <div class="dim" style="margin-top:2px">抖动 25 · 50 · 75 · 100</div>
+          <div class="dim" style="margin-top:2px">Dither 25 · 50 · 75 · 100</div>
 
           <div class="rule"></div>
           <div class="chips">
@@ -284,7 +284,7 @@
           </div>
 
           <div class="rule" style="margin-top:auto"></div>
-          <p class="dim" style="margin:0">只读视图 · 改动在左栏提交后写入</p>
+          <p class="dim" style="margin:0">Read-only view · changes are written after you commit them in the left column</p>
         </div>
       </section>
     </aside>
@@ -292,13 +292,13 @@
 
   <!-- status bar -->
   <footer class="statusbar">
-    <span class="lamp"></span><b>就绪</b>
-    <span>·</span><span>条目 40</span>
-    <span>·</span><span>扇区 03</span>
+    <span class="lamp"></span><b>Ready</b>
+    <span>·</span><span>Entries 40</span>
+    <span>·</span><span>Sector 03</span>
     <span class="spacer"></span>
-    <span class="tip" data-tip="Ctrl + S 保存全部修改">[S] 保存</span>
-    <span>·</span><span>[1–3] 切换</span>
-    <span>·</span><span>[F1] 帮助</span>
+    <span class="tip" data-tip="Ctrl + S saves all changes">[S] Save</span>
+    <span>·</span><span>[1–3] Switch</span>
+    <span>·</span><span>[F1] Help</span>
     <span>·</span><span class="accent-t status-theme">MINER</span>
     <span>·</span><span>12 FPS</span>
     <span>·</span><span>22:42</span>
@@ -307,15 +307,15 @@
 
 <!-- dialog -->
 <dialog class="px" id="confirm">
-  <div class="dialog-head"><h2>删除条目？</h2><span class="kbd">[Esc] 取消</span></div>
-  <div class="dialog-body">条目 001「圣卢修斯·安条克」将从档案库中移除。此操作不可撤销。</div>
+  <div class="dialog-head"><h2>Delete entry?</h2><span class="kbd">[Esc] Cancel</span></div>
+  <div class="dialog-body">Entry 001 “St Lucius of Antioch” will be removed from the archive. This cannot be undone.</div>
   <div class="dialog-foot">
-    <button class="btn px dx" data-close>取消</button>
-    <button class="btn px dx danger" data-confirm>删除 <span class="kbd">[Enter]</span></button>
+    <button class="btn px dx" data-close>Cancel</button>
+    <button class="btn px dx danger" data-confirm>Delete <span class="kbd">[Enter]</span></button>
   </div>
 </dialog>
 
-<div class="toast px" id="toast"><span class="toast-msg"><span class="dot">■</span> 已保存 · 3 个条目更新</span></div>
+<div class="toast px" id="toast"><span class="toast-msg"><span class="dot">■</span> Saved · 3 entries updated</span></div>
 
 <script src="mek-ui.js"></script>
 </body>

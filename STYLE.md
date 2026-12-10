@@ -1,83 +1,83 @@
-# MEK.txt — 美术风格档案
+# MEK.txt — Art Style Dossier
 
-> 参考对象：Michael Alexander / **MEK.txt**（@michaelmicasso，印尼，b. 1990）
-> 作品集：mektxt.com ｜ 游戏：dos-age.com ｜ 工作室：SANROK Studio
-> 本文件是风格拆解，用于在本工作区做原创作品；不是复制其作品。
+> Subject: Michael Alexander / **MEK.txt** (@michaelmicasso, Indonesia, b. 1990)
+> Portfolio: mektxt.com ｜ Games: dos-age.com ｜ Studio: SANROK Studio
+> This file is a style breakdown, intended for making original work in this workspace; it is not a template for copying his work.
 
 ---
 
-## 1. 一句话
+## 1. In One Sentence
 
-**DOS 时代的 1-bit/限量色像素，画拜占庭圣像、殉道者与古版画风景；文字既是排版也是图像。**
+**DOS-era 1-bit / limited-colour pixels, painting Byzantine icons, martyrs, and old-master-print landscapes; text is both typography and image.**
 
-MEK.txt 的创作是三条线的交点：**像素画（2022 起每日一画）** + **字体设计（2013 起，MEK.type，大量 CC0）** + **DOS 风 web / roguelike 游戏（DOS-AGE）**。
+MEK.txt's practice sits at the intersection of three lines: **pixel art (a daily piece since 2022)** + **type design (since 2013, MEK.type, much of it CC0)** + **DOS-style web / roguelike games (DOS-AGE)**.
 
-## 2. 色板（精确取样）
+## 2. Palette (Sampled Precisely)
 
-| 角色 | Hex | 用法 |
+| Role | Hex | Use |
 |---|---|---|
-| 黑场 | `#000000` | 默认底色，占画面 50%+ |
-| 纯红 | `#FF0000` | 前景/“光”/血肉，chromostereopsis 主色 |
-| 纯蓝 | `#0000FF` | 背景/衣袍/深度，与红对撞 |
-| 纸白 | `#FDFFFF` / `#FFFFFF` | 高光、十字、文字 |
-| 档案薄荷 | `#BDD9D8` | “Their Eyes…”系列的纸面底色 |
-| 石板蓝 | `#5A72DF` | 风景中的水/天空 |
-| 深墨 | `#081323` | 风景暗部（代替纯黑） |
-| 银灰 | `#A8B8C7` | 云、石、中间调 |
-| 赭棕 | `#684C4D` | 土地、树干、木刻感 |
-| 淡蓝白 | `#D6E3F9` | 冷高光 |
-| 站点强调 | `#3737FF` | 网页交互色（token `--accent`） |
+| Black field | `#000000` | Default ground, 50%+ of the picture |
+| Pure red | `#FF0000` | Foreground / "light" / flesh, the lead colour of chromostereopsis |
+| Pure blue | `#0000FF` | Background / robes / depth, set against the red |
+| Paper white | `#FDFFFF` / `#FFFFFF` | Highlights, crosses, text |
+| Archive mint | `#BDD9D8` | Paper ground of the *Their Eyes…* series |
+| Slate blue | `#5A72DF` | Water and sky in landscapes |
+| Deep ink | `#081323` | Landscape shadows (instead of pure black) |
+| Silver grey | `#A8B8C7` | Clouds, stone, midtones |
+| Ochre brown | `#684C4D` | Earth, tree trunks, woodcut feel |
+| Pale blue-white | `#D6E3F9` | Cool highlights |
+| Site accent | `#3737FF` | Web interaction colour (token `--accent`) |
 
-规则：**一张图不超过 4–6 个实色**；灰阶靠抖动“调”出来，不靠新颜色。红蓝只同时出现在“圣像/受难”主题里，其它主题用 EGA 式土色 + 蓝。
+Rule: **no more than 4–6 solid colours per image**; greys are "mixed" with dithering, not with new colours. Red and blue appear together only in icon / Passion themes; everything else uses EGA-style earth tones plus blue.
 
-## 3. 核心技法
+## 3. Core Techniques
 
-1. **1-bit 或 ≤16 色 + 有序抖动（Bayer 4×4 / 8×8）** 做全部渐变；边缘绝不抗锯齿；整数倍最近邻放大。
-2. **Chromostereopsis（色差立体）**：纯 `#FF0000` 前景压纯 `#0000FF` 背景，红蓝交界用 1px 黑轮廓 + 棋盘/抖点过渡。眼睛无法合焦，产生“发光、振动、往后退”的错觉——这是他的签名语言（系列 *She Casted Red and Blue Shadows*、*Chromostereopsis Explorations*）。
-3. **块面塑形，不描线**：形体由 2–3 阶明度块 + 抖动过渡构成，轮廓只在结构转折处出现 1px。
-4. **像素网格就是版式网格**：所有元素落在同一像素栅格；边框、十字、halo 都用 1px 硬线。
-5. **文字即图像 / textmode**：用自制 bitmap 字体把建筑立面、墙面、面板“排”出来（*Chapter00.txt* 的教堂 = 字符网格）；文字同时承担纹理、结构和叙事。
-6. **档案图版式**：小号等宽字、图注、编号（fig.1–fig.4）、日期（1934–1982 / AD 174）、双栏、边注、冷冰冰的统计（失血 3 升、体温 104°F）。排版像博物馆藏品说明卡 / 殉道者列传。
-7. **手绘像素画**：Wacom 逐像素画，取法 **Shin-Hanga 新版画**（歌川广重式的构图、云、水）与 **浪漫主义铜版画**；不是“复古游戏素材”，是画。
+1. **1-bit or ≤16 colours + ordered dithering (Bayer 4×4 / 8×8)** for every gradient; edges are never anti-aliased; upscaling is integer-factor nearest-neighbour.
+2. **Chromostereopsis**: pure `#FF0000` foreground over pure `#0000FF` background, with a 1px black outline at the red-blue boundary plus checkerboard / dither-dot transitions. The eye cannot focus, producing an illusion of "glowing, vibrating, receding" — this is his signature language (series *She Casted Red and Blue Shadows*, *Chromostereopsis Explorations*).
+3. **Shape with planes, not outlines**: form is built from 2–3 steps of value plus dithered transitions; contour appears as 1px only at structural breaks.
+4. **The pixel grid is the layout grid**: every element sits on the same pixel raster; borders, crosses, and halos are all 1px hard lines.
+5. **Text as image / textmode**: self-made bitmap fonts "typeset" building facades, wall surfaces, and panels (the cathedral in *Chapter00.txt* = a character grid); text carries texture, structure, and narrative at once.
+6. **Archive-plate layout**: small monospace type, captions, numbering (fig.1–fig.4), dates (1934–1982 / AD 174), two columns, marginal notes, cold clinical statistics (3 litres of blood lost, body temperature 104°F). The typography reads like a museum object label / a martyrology.
+7. **Hand-drawn pixel art**: drawn pixel by pixel on a Wacom, taking cues from **Shin-Hanga** (Hiroshige-like composition, clouds, water) and **Romantic copperplate engraving**; not "retro game assets" — paintings.
 
-## 4. 母题库
+## 4. Motif Library
 
-- 拜占庭/东正教圣像：正面、halo 圆环、十字纹衣袍、金色底
-- 殉道者与圣徒：眼神 innocence & piety（*Their Eyes are Often the Same*）
-- 修道院石柱、教堂立面、陵墓、圣物匣（*Stylites*、*SEA•EO*）
-- 老大师油画的重绘（伦勃朗式暗调、圣像画）
-- 新版画/浪漫主义风景：枯树、海、远山、废墟
-- 木刻版画、中世纪手抄本、泥金装饰字母
-- DOS UI / roguelike tile / 终端、软盘、CRT
-- 反差幽默：神圣图像 × 网络 meme（“doggo dog”、“MY MOM IS SO AWESOME”、GACHAMEK）
+- Byzantine / Orthodox icons: frontal, halo rings, cross-patterned robes, gold ground
+- Martyrs and saints: eyes of innocence & piety (*Their Eyes are Often the Same*)
+- Monastery columns, church facades, tombs, reliquaries (*Stylites*, *SEA•EO*)
+- Repaintings of old-master oils (Rembrandt-like chiaroscuro, icon painting)
+- Shin-Hanga / Romantic landscape: dead trees, sea, distant mountains, ruins
+- Woodcut prints, medieval manuscripts, illuminated initials
+- DOS UI / roguelike tiles / terminals, floppy disks, CRTs
+- Deadpan humour: sacred imagery × internet meme ("doggo dog", "MY MOM IS SO AWESOME", GACHAMEK)
 
-## 5. 构图
+## 5. Composition
 
-- **正面、居中、对称**，圣像式；大面积黑场留白，单一高饱和色块当“光源”。
-- 一个视觉中心 + 一圈几何秩序（halo、放射线、拱券、网格）。
-- 细节密度高但秩序统一：远看是图形，近看是像素。
-- 文字作为第二层：贴着边缘排，字极小、行距紧、全大写或等宽。
+- **Frontal, centred, symmetrical**, icon-like; large black fields of empty space, a single highly saturated block as the "light source".
+- One visual centre + a ring of geometric order (halo, radiating lines, arches, grid).
+- High detail density but unified order: a graphic at a distance, pixels up close.
+- Text as a second layer: set along the edges, tiny size, tight leading, all caps or monospace.
 
-## 6. 字体
+## 6. Type
 
-自制像素字体是风格的一半：`MEKZANTINE`（衬线像素展示体，站点标题用）、`MEKsans`、`MEKmode`、`Dosage Humanist`（为长文阅读做的像素人文体）、`GROUT`、`MonoMEK`、`DINASTI`。
-特征：小写 x-height 高、字腔开放、衬线是 1px 阶梯、字距紧；display 尺寸下仍保持硬边。
+Self-made pixel fonts are half the style: `MEKZANTINE` (serif pixel display, used for site headings), `MEKsans`, `MEKmode`, `Dosage Humanist` (a pixel humanist built for reading long text), `GROUT`, `MonoMEK`, `DINASTI`.
+Traits: tall lowercase x-height, open counters, serifs as 1px steps, tight tracking; hard edges even at display sizes.
 
-## 7. Web / 交互语言（mektxt.com）
+## 7. Web / Interaction Language (mektxt.com)
 
-整站是一台 **DOS TUI**：`px-box` 1px 像素边框、缺角/抖点转角、`[1][2][3]` 键盘导航、`[S]` 侧栏、`ESC` 切换游戏/网站、扫描线、抖动溶解转场、8-bit 音效、页脚 “Powered by” 像素徽章。导航即游戏 UI。
+The whole site is a **DOS TUI**: `px-box` 1px pixel borders, notched / dithered corners, `[1][2][3]` keyboard navigation, `[S]` sidebar, `ESC` to switch between game and site, scanlines, dithered dissolve transitions, 8-bit sound effects, a pixel "Powered by" badge in the footer. Navigation is game UI.
 
-## 8. 做 / 不做
+## 8. Do / Don't
 
-**做**：限量色、Bayer 抖动、硬边、1px 网格、手工逐像素、档案式排版、神圣与荒诞并置、把字体当图形。
+**Do**: limited colour, Bayer dithering, hard edges, 1px grid, working pixel by pixel by hand, archive-style typography, sacred and absurd side by side, type as graphic.
 
-**不做**：抗锯齿、平滑渐变/模糊、现代圆角卡片、多彩配色、3D 渲染感、随手 AI 平滑插画。
+**Don't**: anti-aliasing, smooth gradients / blur, modern rounded cards, multicolour palettes, a 3D-rendered look, casual smooth AI illustration.
 
-## 9. 参考图（本目录 `refs/`）
+## 9. References (in this directory's `refs/`)
 
-- `contact-sheet-40-works.png` — 40 件作品总览
-- `red-blue-icon.webp` — 红蓝圣像（chromostereopsis 签名）
-- `martyr-plate.webp` — 殉道者档案图版（排版 + 1-bit）
-- `landscape.webp` — 手绘像素风景（新版画影响）
-- `textmode-cathedral.webp` — 字符网格建筑 + 终端叙事
-- `x-banner.jpg` — X 头图：红圣像 + 蓝几何放射
+- `contact-sheet-40-works.png` — overview of 40 works
+- `red-blue-icon.webp` — red-blue icon (the chromostereopsis signature)
+- `martyr-plate.webp` — martyr archive plate (typography + 1-bit)
+- `landscape.webp` — hand-drawn pixel landscape (Shin-Hanga influence)
+- `textmode-cathedral.webp` — character-grid architecture + terminal narrative
+- `x-banner.jpg` — X header: red icon + blue geometric rays

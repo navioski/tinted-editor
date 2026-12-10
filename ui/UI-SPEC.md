@@ -1,130 +1,130 @@
-# PIXEL DESK — 像素软件界面规范
+# PIXEL DESK — Pixel Software Interface Specification
 
-> 从 MEK.txt（mektxt.com）的界面语言里提炼出的一套**可复用、可运行**的软件 UI 规范。
-> 代码与 token 均为本工作区原创：没有复制 mektxt.com 的任何 CSS、字体或素材。
-> 原作的设计系统文件头写明 “not licensed for reuse”，所以这里只做**语言层面**的研究与重建。
+> A set of **reusable, runnable** software UI rules distilled from the interface language of MEK.txt (mektxt.com).
+> The code and tokens here are original to this workspace: no CSS, fonts, or assets were copied from mektxt.com.
+> The original design system's source headers state "not licensed for reuse", so this is research and reconstruction at the **language level** only.
 
 ---
 
-## 0. 一句话
+## 0. In one sentence
 
-**把屏幕当成一台 1990 年的机器：1px 的线、12px 的字、2px 的抖动、按帧跳动的动画。**
+**Treat the screen as a 1990 machine: 1px lines, 12px type, 2px dither, animation that ticks frame by frame.**
 
-三条公理，违反任何一条都会立刻“不像”：
+Three axioms; break any one and it instantly stops looking right:
 
-| 公理 | 含义 | 反例 |
+| Axiom | Meaning | Counter-example |
 |---|---|---|
-| **一像素** | 所有线都是 1px，所有描边都是整数像素，没有 1.5px、没有 box-shadow 模糊 | 圆角卡片、柔光阴影、渐变按钮 |
-| **八的网格** | 间距只用 4/8/12/16/24/32，布局落在 8 的倍数上 | 13px 的 gap、17px 的 padding |
-| **离散时间** | 动效只有 `steps()`，没有 ease；时长是帧的倍数 | `ease-in-out 250ms` 的丝滑过渡 |
+| **One pixel** | Every line is 1px, every stroke sits on a whole pixel; no 1.5px, no blurred box-shadow | Rounded cards, soft glows, gradient buttons |
+| **Grid of eight** | Spacing uses only 4/8/12/16/24/32; layouts land on multiples of 8 | A 13px gap, 17px padding |
+| **Discrete time** | Motion uses `steps()` only, never ease; durations are multiples of a frame | A silky `ease-in-out 250ms` transition |
 
 ---
 
-## 1. 单位与节拍
+## 1. Units and beat
 
 ```css
---u: 1px;      /* 一个设计像素：所有边框、角、抖动格都用它 */
---fz: 12px;    /* 字号基元 */
---lh: 18px;    /* 行高 */
+--u: 1px;      /* one design pixel: every border, corner, and dither cell uses it */
+--fz: 12px;    /* base font size */
+--lh: 18px;    /* line height */
 ```
 
-- 间距阶梯：`4 / 8 / 12 / 16 / 24 / 32`（kit 里记作 `--s1..--s8`）。
-- 抖动格：**2×2 像素**。任何网点、棋盘、半调都在 2px 的格子上。
-- 帧率：把 12fps 当成基准，一帧 ≈ **83ms**。
+- Spacing ladder: `4 / 8 / 12 / 16 / 24 / 32` (recorded as `--s1..--s8` in the kit).
+- Dither cell: **2×2 pixels**. Every dot pattern, checkerboard, and halftone sits on a 2px grid.
+- Frame rate: 12fps is the baseline, so one frame ≈ **83ms**.
 
-| token | 值 | 用途 |
+| token | value | use |
 |---|---|---|
-| `--dur-tick` | 83ms | 一个控件状态的瞬间反馈 |
-| `--dur-beat` | 167ms | 菜单/对话框弹出（2 帧） |
-| `--dur-bar` | 333ms | 悬停溶解、面板转场（4 帧） |
-| `--ease-frames` | `steps(4, jump-start)` | 唯一的缓动函数 |
+| `--dur-tick` | 83ms | Instant feedback for a control state |
+| `--dur-beat` | 167ms | Menu/dialog pop-up (2 frames) |
+| `--dur-bar` | 333ms | Hover dissolve, panel transition (4 frames) |
+| `--ease-frames` | `steps(4, jump-start)` | The only easing function |
 
-> 原则：动画不是“过渡”，是**换帧**。看起来应该像程序在逐帧重绘，而不是 CSS 在插值。
+> Principle: animation is not a "transition", it is **frame swapping**. It should look like a program redrawing frame by frame, not CSS interpolating.
 
 ---
 
-## 2. 颜色
+## 2. Color
 
-颜色是**角色**，不是色号。主题只换角色值，组件不写死颜色。
+Color is a **role**, not a hex number. A theme only swaps role values; components never hard-code colors.
 
 ```
---bg        屏幕底色          --ink        正文
---surface   抬起的表面        --ink-soft   次要文字
---line      默认的线          --ink-muted  注记 / 键帽
---line-hi   悬停的线          --ink-strong 强调文字
---accent    强调（选中、焦点）
---accent-2  强调的暗部
---good / --warn / --bad  状态
+--bg        screen base         --ink        body text
+--surface   raised surface      --ink-soft   secondary text
+--line      default line        --ink-muted  captions / keycaps
+--line-hi   hover line          --ink-strong emphasized text
+--accent    accent (selection, focus)
+--accent-2  shadow side of the accent
+--good / --warn / --bad  status
 ```
 
-五套内置主题（`html[data-theme="…"]`）：
+Five built-in themes (`html[data-theme="…"]`):
 
-| 主题 | 底色 | 线 | 文字 | 强调 |
+| Theme | Base | Line | Text | Accent |
 |---|---|---|---|---|
-| `miner` 矿工（默认） | `#000000` | `#383432` | `#d3c8b9` | `#ffc982` |
-| `byzantine` 拜占庭 | `#170612` | `#4c2144` | `#e6d8b8` | `#f2c75c` |
-| `gameboy` 游戏机 | `#181818` | `#4a5138` | `#c5caa4` | `#dcff7d` |
-| `spectrum` 光谱 | `#000000` | `#0000d7` | `#d7d7d7` | `#ffff00` |
-| `paper` 纸本 | `#e8e3d5` | `#b9b19c` | `#2b2721` | `#b8323f` |
+| `miner` Miner (default) | `#000000` | `#383432` | `#d3c8b9` | `#ffc982` |
+| `byzantine` Byzantine | `#170612` | `#4c2144` | `#e6d8b8` | `#f2c75c` |
+| `gameboy` Gameboy | `#181818` | `#4a5138` | `#c5caa4` | `#dcff7d` |
+| `spectrum` Spectrum | `#000000` | `#0000d7` | `#d7d7d7` | `#ffff00` |
+| `paper` Paper | `#e8e3d5` | `#b9b19c` | `#2b2721` | `#b8323f` |
 
-**红蓝**是这套语言的圣物，但不要滥用：`#FF0000` 前景 + `#0000FF` 背景 + 1px 黑轮廓，只留给“圣像/图版”类内容（见 `refs/red-blue-icon.webp`）。软件界面里它可以作为强调色的备选，但不要同时出现第三种饱和色。
+**Red–blue** is the relic of this language, but do not overuse it: `#FF0000` foreground + `#0000FF` background + a 1px black outline is reserved for "icon/plate" content (see `refs/red-blue-icon.webp`). In software UI it can serve as an alternative accent, but never together with a third saturated color.
 
 ---
 
-## 3. 容器：px-box
+## 3. Container: px-box
 
-一个盒子只有两层，没有 border、没有 box-shadow：
+A box has only two layers: no border, no box-shadow:
 
 ```
-::before  →  1px 的线（用 mask 抠成环）
-::after   →  填充（内缩 1u）
-两者都被 clip-path 切成 3 级台阶的像素角
+::before  →  the 1px line (masked into a ring)
+::after   →  the fill (inset by 1u)
+both are clipped by clip-path into 3-step pixel corners
 ```
 
-关键实现（`mek-ui.css` 第 4 节）：
+Key implementation (`mek-ui.css` section 4):
 
 ```css
 .px::before {
   inset: 0; padding: var(--u);
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;          /* 只留 1px 的环 */
-  background-image: conic-gradient(...);  /* 4 段：线的溶解 */
-  clip-path: polygon(...);          /* 台阶角，外圈 3u */
+  mask-composite: exclude;          /* keep only the 1px ring */
+  background-image: conic-gradient(...);  /* 4 stops: the line's dissolve */
+  clip-path: polygon(...);          /* stepped corner, 3u on the outside */
 }
 .px::after {
   inset: var(--u);
-  background-image: conic-gradient(...);  /* 填充的溶解 */
-  clip-path: polygon(...);          /* 台阶角，内圈 4u */
+  background-image: conic-gradient(...);  /* the fill's dissolve */
+  clip-path: polygon(...);          /* stepped corner, 4u on the inside */
 }
 ```
 
-用法：
+Usage:
 
 ```html
 <section class="px panel">…</section>
-<button class="btn px dx primary">保存</button>
-<label class="px field dx"><span class="flabel">标题</span><input></label>
+<button class="btn px dx primary">Save</button>
+<label class="px field dx"><span class="flabel">Title</span><input></label>
 ```
 
-- `.px` 只画壳；`.dx` 才有悬停溶解；`.on` / `.accent` / `.solid` 改状态。
-- 按钮额外有一条 **2px 的脚**（`::after` 底部内缩 2u）：按下去时面下沉 1px，框不动。
-- 角永远是台阶，不是圆角。`border-radius` 在这套语言里不存在。
+- `.px` draws only the shell; `.dx` adds the hover dissolve; `.on` / `.accent` / `.solid` change state.
+- Buttons have an extra **2px foot** (`::after` inset 2u at the bottom): pressing sinks the face by 1px while the frame stays put.
+- Corners are always stepped, never rounded. `border-radius` does not exist in this language.
 
 ---
 
-## 4. 溶解（`--dz`）
+## 4. Dissolve (`--dz`)
 
-悬停不是变色，是**线色和填充色同时被 2×2 网点替换**，分 4 帧完成：
+Hover is not a color change: **the line color and the fill color are both replaced by a 2×2 dot pattern**, over 4 frames:
 
 ```
-dz 0    → 纯 --edge / --fill
-dz .25  → 1/4 的格子换成 --edge-to
-dz .5   → 一半
-dz .75  → 3/4
-dz 1    → 全换
+dz 0    →  pure --edge / --fill
+dz .25  →  1/4 of the cells swapped to --edge-to
+dz .5   →  half
+dz .75  →  3/4
+dz 1    →  all swapped
 ```
 
-实现是一个 4 段 `conic-gradient` + `color-mix` 的阈值，注册为 `@property --dz` 才能被 transition：
+The implementation is a 4-stop `conic-gradient` plus a `color-mix` threshold, registered as `@property --dz` so it can transition:
 
 ```css
 --m1: clamp(0%, calc(var(--dz) * 100%), 100%);
@@ -133,119 +133,119 @@ dz 1    → 全换
 transition: --dz 333ms steps(4, jump-start);
 ```
 
-> 这套阈值来自对原作交互的观察（悬停时边框以网点方式“烧”成高亮色），代码是重新写的。
+> These thresholds come from watching the original's interaction (on hover the border "burns" into the highlight color as a dot pattern); the code is rewritten from scratch.
 
 ---
 
-## 5. 字体与排版
+## 5. Type and typesetting
 
-- 字体：**Fusion Pixel 12px**（SIL OFL，`ui/fonts/`），12px 的 em 上作画。
-- 因此**只使用 12 / 24 / 36 三种字号**；11px、18px 会让字形发虚。信息层级靠颜色和字距，不靠半档字号。
-- 中文与英文混排：英文全大写做标签（`ENTRY 001`），中文做主体；数字用等宽（`font-variant-numeric: tabular-nums`）。
-- 键帽写作 `[S]`、`[Esc]`，颜色 `--ink-muted`，属于标签的一部分。
-- 小注记（`fig. 1–5`、`AD 174`、`62%`）一律 12px + muted，**不要斜体、不要下划线**。
+- Font: **Fusion Pixel 12px** (SIL OFL, `ui/fonts/`), drawn on a 12px em.
+- Therefore **only three sizes are used: 12 / 24 / 36**; 11px and 18px blur the glyphs. Hierarchy comes from color and letter-spacing, not from half-step sizes.
+- Mixed scripts: English in all caps for labels (`ENTRY 001`), Chinese for the body; digits are tabular (`font-variant-numeric: tabular-nums`).
+- Keycaps are written `[S]`, `[Esc]`, colored `--ink-muted`, and are part of the label.
+- Small captions (`fig. 1–5`, `AD 174`, `62%`) are always 12px + muted, **never italic, never underlined**.
 
 ---
 
-## 6. 组件
+## 6. Components
 
-| 类 | 尺寸 | 说明 |
+| Class | Size | Notes |
 |---|---|---|
-| `.panel` > `.inner` | 内边距 8 | 页面单元；标题 `.bar` + 点线 `.spine` |
-| `.bar` | 高 18 | `标题 + 副标 + 点线 + 右侧动作` |
-| `.spine` | 高 6 | 48px 虚线段 + 8×5 实心 tick，循环 56px |
-| `.btn` | 28 + 2 脚 | `primary` / `danger` / `ghost` / `icon` |
-| `.field` | 30 | 浮动标签（`top:-7px`，背景挖出缺口） |
-| `.check` / `.check.radio` | 11 盒 | 勾是 7×7 的像素 mask，不是 SVG 勾号 |
-| `.switch` | 26×12 | 8×6 的方块滑块 |
-| `.range` | 轨 1px | 6×10 的滑块 |
-| `.row` | 24 | 选中时 `>` + `--accent-10` 底 |
-| `.tab` | 18 + 2 | 1px 底线，选中 2px 强调色 |
-| `.data` | 行 24 | 1px 行线，数字右对齐 |
-| `.tag` | 18 | 1px 内描边 |
-| `.meter` | 6 | 1px 外框，填充内缩 1px |
-| `.rule` | 1 | 实线 / `.dashed` |
-| `dialog.px` | 380 | 弹出 167ms，遮罩是网点 |
-| `.toast` | — | 右下 40px，167ms 滑入 |
-| `.tip[data-tip]` | — | 只读文本，不承载交互 |
-| `.menu` | 168+ | 行前 `>` 只在悬停出现 |
+| `.panel` > `.inner` | padding 8 | Page unit; title `.bar` + dotted `.spine` |
+| `.bar` | height 18 | `title + subtitle + dotted rule + right-side actions` |
+| `.spine` | height 6 | 48px dashed segment + 8×5 solid tick, 56px cycle |
+| `.btn` | 28 + 2 foot | `primary` / `danger` / `ghost` / `icon` |
+| `.field` | 30 | Floating label (`top:-7px`, background notched out) |
+| `.check` / `.check.radio` | 11 box | The tick is a 7×7 pixel mask, not an SVG checkmark |
+| `.switch` | 26×12 | 8×6 block slider |
+| `.range` | 1px track | 6×10 thumb |
+| `.row` | 24 | `>` + `--accent-10` background when selected |
+| `.tab` | 18 + 2 | 1px bottom rule, 2px accent when selected |
+| `.data` | row 24 | 1px row rules, numbers right-aligned |
+| `.tag` | 18 | 1px inner stroke |
+| `.meter` | 6 | 1px outer frame, fill inset 1px |
+| `.rule` | 1 | solid / `.dashed` |
+| `dialog.px` | 380 | pops in over 167ms, scrim is a dot pattern |
+| `.toast` | — | 40px from the bottom-right, slides in over 167ms |
+| `.tip[data-tip]` | — | read-only text, carries no interaction |
+| `.menu` | 168+ | leading `>` appears on hover only |
 
-代码骨架：
+Code skeleton:
 
 ```html
-<div class="bar"><span>档案库</span><span class="sub">ARCHIVE</span><i class="spine"></i><a class="end">[R]</a></div>
+<div class="bar"><span>Archive</span><span class="sub">ARCHIVE</span><i class="spine"></i><a class="end">[R]</a></div>
 ```
 
 ---
 
-## 7. 布局语法（应用外壳）
+## 7. Layout grammar (app shell)
 
 ```
 ┌ titlebar  28 ─────────────────────────────┐
 ├ menubar   26 ─────────────────────────────┤
 │ ┌ 216 ┐ ┌──── 1fr ────┐ ┌ 272 ┐          │
-│ │ 导航 │ │   主编辑区   │ │ 检视 │          │
+│ │ NAV │ │  EDITOR     │ │ INSPECT │      │
 │ └─────┘ └─────────────┘ └─────┘          │
 ├ statusbar 24 ─────────────────────────────┤
 ```
 
-- 外边距 8，栏间距 8；面板内边距 8（标题占 18 + 8）。
-- 三栏宽度 `216 / 1fr / 272`，在 980px 以下折叠为单栏并隐藏右栏。
-- 表单的按钮行用 `.footbar` 吸底（`margin-top:auto`），永远贴在面板底部。
-- 状态栏放“就绪 / 计数 / 键位提示 / 主题 / 帧率 / 时间”，右对齐用 `margin-left:auto`。
+- Outer margin 8, gutter 8; panel padding 8 (the title takes 18 + 8).
+- Column widths `216 / 1fr / 272`; below 980px it collapses to a single column and the right column is hidden.
+- Form button rows use `.footbar` pinned to the bottom (`margin-top:auto`), always flush with the panel bottom.
+- The status bar holds "ready / counts / key hints / theme / frame rate / time", right-aligned via `margin-left:auto`.
 
 ---
 
-## 8. 四步搭一个新页面
+## 8. Four steps to a new page
 
 ```html
 <link rel="stylesheet" href="mek-ui.css">
 <html data-theme="miner">
 ```
 
-1. 用 `.app` 包住 `titlebar / menubar / workspace / statusbar`。
-2. 每个区块用 `.px.panel` + `.inner` + `.bar`。
-3. 内容只用本规范里的组件；需要新组件时，先问“它能不能由 1px 线 + 像素角 + 网点组成”。
-4. 用 `data-theme` 切主题，用 `.dx` 加交互，用 `83/167/333ms` 调节奏。
+1. Wrap `titlebar / menubar / workspace / statusbar` in `.app`.
+2. Give each block a `.px.panel` + `.inner` + `.bar`.
+3. Use only the components from this spec for content; when you need a new one, first ask "can it be built from 1px lines + pixel corners + dot patterns?"
+4. Switch themes with `data-theme`, add interaction with `.dx`, tune the rhythm with `83/167/333ms`.
 
-最小可运行示例：`ui/starter.html`；完整示例：`ui/index.html`。
+Smallest runnable example: `ui/starter.html`; full example: `ui/index.html`.
 
 ---
 
-## 9. 与原创的差异（诚实边界）
+## 9. Differences from the original (honest boundaries)
 
-| 项 | 原作 | 本 kit |
+| Item | Original | This kit |
 |---|---|---|
-| 源码 | 31 个组件 CSS，文件头声明不可复用 | 全部重写，一个 CSS 文件 |
-| 字体 | Dosage Humanist / MEKZANTINE（自制，不可再分发） | Fusion Pixel 12（OFL，可商用） |
-| 边框 | 静息时是点线（checkerboard edge-gap），激活才实心 | 统一 1px 实线，悬停用网点溶解到高亮 |
-| 尺寸 | 站点导航按钮 35px、正文 14–16px | 桌面应用 28px 按钮、12px 正文 |
-| 主题 | light/miner/gameboy/zx/pico8/byzantine/amber… | miner/byzantine/gameboy/spectrum/paper |
+| Source | 31 component CSS files, headers declare no reuse | Fully rewritten, one CSS file |
+| Font | Dosage Humanist / MEKZANTINE (bespoke, not redistributable) | Fusion Pixel 12 (OFL, commercial use allowed) |
+| Borders | Dotted (checkerboard edge-gap) at rest, solid only when active | Uniform 1px solid, hover dissolves into a highlight via a dot pattern |
+| Sizes | Site nav buttons 35px, body 14–16px | Desktop app: 28px buttons, 12px body |
+| Themes | light/miner/gameboy/zx/pico8/byzantine/amber… | miner/byzantine/gameboy/spectrum/paper |
 
-保留了语言里最重要的四件事：**1px 的线、台阶角、网点溶解、点线标题栏**。
-
----
-
-## 10. 禁忌
-
-- ❌ `border-radius`、模糊阴影、玻璃拟态
-- ❌ 平滑缓动（`ease`、`cubic-bezier`）——只允许 `steps()`
-- ❌ 11/13/18px 这类半档字号（会把像素字糊掉）
-- ❌ 非整数缩放（`transform: scale(1.15)`）
-- ❌ 照片、平滑渐变、抗锯齿图标
-- ❌ 一个界面里出现三种以上饱和色
-- ✅ 用颜色 + 字距 + 1px 线做层级
-- ✅ 用网点做“灰度”
-- ✅ 用键盘提示替代图标
+Four things from the language are kept: **1px lines, stepped corners, dot-pattern dissolve, dotted title bars**.
 
 ---
 
-## 11. 自检清单
+## 10. Taboos
 
-- [ ] 每个盒子都是 1px 线 + 台阶角？
-- [ ] 所有间距是 4 的倍数？
-- [ ] 字号只有 12 / 24（/36）？
-- [ ] 动效都是 steps、时长是 83 的倍数？
-- [ ] 悬停时是网点替换，不是纯色过渡？
-- [ ] 换主题后没有任何写死的颜色？
-- [ ] 关掉图片，界面仍然完整可读？
+- ❌ `border-radius`, blurred shadows, glassmorphism
+- ❌ Smooth easing (`ease`, `cubic-bezier`) — only `steps()` is allowed
+- ❌ Half-step sizes such as 11/13/18px (they blur pixel type)
+- ❌ Non-integer scaling (`transform: scale(1.15)`)
+- ❌ Photos, smooth gradients, anti-aliased icons
+- ❌ More than three saturated colors in one interface
+- ✅ Build hierarchy with color + letter-spacing + 1px lines
+- ✅ Use dot patterns as "grayscale"
+- ✅ Replace icons with keyboard hints
+
+---
+
+## 11. Self-check list
+
+- [ ] Is every box a 1px line + stepped corners?
+- [ ] Are all spacings multiples of 4?
+- [ ] Are the only font sizes 12 / 24 (/36)?
+- [ ] Is all motion steps, with durations as multiples of 83?
+- [ ] On hover, is it a dot-pattern swap rather than a flat color transition?
+- [ ] After switching themes, is anything still a hard-coded color?
+- [ ] With images turned off, is the interface still complete and readable?

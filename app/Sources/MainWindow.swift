@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 // MARK: - chrome views
 
 final class PTitleBar: PixelView {
-    var file = "未命名.md"
+    var file = "Untitled.md"
     var dirty = false
     var meta = "v0.1 · 12PX"
 
@@ -90,7 +90,7 @@ final class PCaption: PixelView {
 }
 
 final class PStatusBar: PixelView {
-    var left = "就绪"
+    var left = "Ready"
     var items: [String] = []
     var keys: [String] = []
     var themeName = "MINER"
@@ -107,7 +107,7 @@ final class PStatusBar: PixelView {
             Draw.textCentered("│", in: NSRect(x: x, y: 0, width: 10, height: bounds.height), color: p.line)
             x += 10
             let w = Draw.textSize(item).width
-            Draw.textCentered(item, in: NSRect(x: x, y: 0, width: w, height: bounds.height), color: p.inkMuted)
+            Draw.textCentered(item, in: NSRect(x: x, y: 0, width: w + 6, height: bounds.height), color: p.inkMuted)
             x += w + 10
         }
 
@@ -243,14 +243,14 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         [titleBar, leftPanel, centerPanel, rightPanel, status].forEach { content.addSubview($0) }
 
         // left: files
-        leftPanel.title = "文件"
-        leftPanel.subtitle = "FILES"
+        leftPanel.title = "File"
+        leftPanel.subtitle = ""
         leftPanel.right = "[O]"
         leftPanel.addSubview(filesCaption)
         leftPanel.addSubview(fileList)
         leftPanel.addSubview(filesFooter)
-        filesCaption.title = "文件夹"
-        filesCaption.sub = "FOLDER"
+        filesCaption.title = "Folder"
+        filesCaption.sub = ""
         fileList.marker = true
         fileList.onSelect = { [weak self] i in
             guard let self else { return }
@@ -262,7 +262,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         // center: tabs + editor + preview
         centerPanel.title = nil
         centerPanel.addSubview(tabs)
-        tabs.tabs = [.init(title: "编辑", hint: "[1]"), .init(title: "预览", hint: "[2]")]
+        tabs.tabs = [.init(title: "Edit", hint: "[1]"), .init(title: "Preview", hint: "[2]")]
         tabs.selected = 0
         tabs.onSelect = { [weak self] i in self?.setPreview(i == 1) }
         centerPanel.addSubview(editor.scroll)
@@ -270,8 +270,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         preview.scroll.isHidden = true
 
         // right: stats + outline + theme
-        rightPanel.title = "检视"
-        rightPanel.subtitle = "INSPECT"
+        rightPanel.title = "Inspect"
+        rightPanel.subtitle = ""
         rightPanel.addSubview(statsCaption)
         rightPanel.addSubview(statsList)
         rightPanel.addSubview(histCaption)
@@ -283,39 +283,39 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         rightPanel.addSubview(docCaption)
         rightPanel.addSubview(docList)
 
-        statsCaption.title = "统计"
-        statsCaption.sub = "STATS"
+        statsCaption.title = "Stats"
+        statsCaption.sub = ""
         statsList.marker = false
         statsList.rowHeight = 20
         statsList.rows = [
-            .init(title: "字数", detail: "0"),
-            .init(title: "字符", detail: "0"),
-            .init(title: "行", detail: "0"),
-            .init(title: "阅读", detail: "1 分钟"),
+            .init(title: "Words", detail: "0"),
+            .init(title: "Chars", detail: "0"),
+            .init(title: "Lines", detail: "0"),
+            .init(title: "Read", detail: "1 min"),
         ]
 
-        histCaption.title = "段落"
-        histCaption.sub = "DENSITY"
+        histCaption.title = "Paragraphs"
+        histCaption.sub = ""
         histCaption.right = "0"
         histCaption.rightColor = Theme.palette.accent2
-        outlineCaption.title = "大纲"
-        outlineCaption.sub = "OUTLINE"
+        outlineCaption.title = "Outline"
+        outlineCaption.sub = ""
         outlineCaption.right = "0"
         outlineList.marker = true
         outlineList.rowHeight = 22
         outlineList.onSelect = { [weak self] i in self?.jumpToHeading(i) }
 
-        docCaption.title = "文档"
-        docCaption.sub = "DOCUMENT"
+        docCaption.title = "Document"
+        docCaption.sub = ""
         docList.marker = false
         docList.rowHeight = 20
         docList.rows = [
-            .init(title: "路径", detail: "—"),
-            .init(title: "修改", detail: "—"),
-            .init(title: "字数", detail: "0"),
+            .init(title: "Path", detail: "—"),
+            .init(title: "Modified", detail: "—"),
+            .init(title: "Words", detail: "0"),
         ]
-        colorCaption.title = "配色"
-        colorCaption.sub = "THEME"
+        colorCaption.title = "Theme"
+        colorCaption.sub = ""
 
         for p in Theme.all {
             let b = PButton(frame: .zero)
@@ -330,7 +330,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         loadSample()
         reloadFolder()
         updateStatus()
-        status.keys = ["[S] 保存", "[⌘P] 预览", "[F1] 帮助"]
+        status.keys = ["[S] Save", "[⌘P] Preview", "[F1] Help"]
         applyThemeToViews()
     }
 
@@ -405,31 +405,31 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
     private func loadSample() {
         let sample = """
-        # 像素写作
+        # Tinted writing
 
-        这是一个用 **原生 AppKit** 写的 markdown 编辑器。没有 WebView，没有 Electron，
-        每一根线都是 1px，每一个角都是三级台阶。
+        A markdown editor written in **native AppKit**. No WebView, no Electron.
+        Every line is 1px, every corner is a three-step stair.
 
-        ## 它遵守的规矩
+        ## The rules it keeps
 
-        - 一像素：边框、下划线、分隔线全部 1px
-        - 八的网格：间距只用 4 / 8 / 12 / 16 / 24
-        - 离散时间：动效按 83ms 的帧跳，不做插值
+        - One pixel: borders, underlines and dividers are all 1px
+        - Grid of eight: spacing only 4 / 8 / 12 / 16 / 24
+        - Discrete time: animation jumps in 83ms frames, no interpolation
 
-        > 文字是这台机器的屏幕，不是纸。
+        > Text is the screen of this machine, not paper.
 
-        ### 试试这些
+        ### Try this
 
-        1. 在左栏打开一个 `.md` 文件
-        2. 按 `⌘P` 切到预览
-        3. 在右栏换一套配色
+        1. Open another `.md` in the left column
+        2. Press `⌘P` to switch to preview
+        3. Pick a theme in the right column
 
         ```swift
-        let corner: CGFloat = 3   // 台阶角
-        let unit: CGFloat = 1     // 一像素
+        let corner: CGFloat = 3   // stair corner
+        let unit: CGFloat = 1     // one pixel
         ```
 
-        粗体 **像这样**，斜体 *像这样*，行内代码 `像这样`，链接 [mektxt.com](https://mektxt.com)。
+        Bold **like this**, italic *like this*, inline code `like this`, link [tinted.dev](https://tinted.dev).
         """
         text = sample
         editor.setText(sample)
@@ -438,9 +438,9 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
     private func open(url newURL: URL) {
         if dirty {
-            let overlay = ConfirmOverlay(message: "当前文档还没有保存。",
-                                         detail: "放弃更改并打开 \(newURL.lastPathComponent)？",
-                                         ok: "放弃并打开", cancel: "继续编辑") { [weak self] ok in
+            let overlay = ConfirmOverlay(message: "This document has not been saved.",
+                                         detail: "Discard changes and open \(newURL.lastPathComponent)?",
+                                         ok: "Discard & Open", cancel: "Keep Editing") { [weak self] ok in
                 guard ok else { return }
                 self?.open(url: newURL)
             }
@@ -477,10 +477,10 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         let nf = NumberFormatter()
         nf.numberStyle = .decimal
         statsList.rows = [
-            .init(title: "字数", detail: nf.string(from: NSNumber(value: st.words)) ?? "\(st.words)"),
-            .init(title: "字符", detail: nf.string(from: NSNumber(value: st.chars)) ?? "\(st.chars)"),
-            .init(title: "行", detail: "\(st.lines)"),
-            .init(title: "阅读", detail: "\(st.minutes) 分钟"),
+            .init(title: "Words", detail: nf.string(from: NSNumber(value: st.words)) ?? "\(st.words)"),
+            .init(title: "Chars", detail: nf.string(from: NSNumber(value: st.chars)) ?? "\(st.chars)"),
+            .init(title: "Lines", detail: "\(st.lines)"),
+            .init(title: "Read", detail: "\(st.minutes) min"),
         ]
         let hs = Md.headings(text)
         outlineCaption.right = "\(hs.count)"
@@ -490,16 +490,16 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
     private func updateStatus() {
         let st = Md.stats(text)
-        status.left = dirty ? "未保存" : "就绪"
-        status.items = ["字数 \(st.words)", "行 \(st.lines)", "\(st.minutes) 分钟"]
+        status.left = dirty ? "Unsaved" : "Ready"
+        status.items = ["Words \(st.words)", "Lines \(st.lines)", "\(st.minutes) min"]
         status.themeName = Theme.palette.label.uppercased()
         let df = DateFormatter()
         df.dateFormat = "MM-dd HH:mm"
         let modified = url.flatMap { try? $0.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate } ?? Date()
         docList.rows = [
-            .init(title: "路径", detail: url?.lastPathComponent ?? "未保存"),
-            .init(title: "修改", detail: df.string(from: modified)),
-            .init(title: "字数", detail: "\(st.words)"),
+            .init(title: "Path", detail: url?.lastPathComponent ?? "Unsaved"),
+            .init(title: "Modified", detail: df.string(from: modified)),
+            .init(title: "Words", detail: "\(st.words)"),
         ]
         let paras = text.components(separatedBy: "\n\n")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -510,7 +510,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         histCaption.right = "\(paras.count)"
         histCaption.needsDisplay = true
         docList.needsDisplay = true
-        titleBar.file = url?.lastPathComponent ?? "未命名.md"
+        titleBar.file = url?.lastPathComponent ?? "Untitled.md"
         titleBar.dirty = dirty
         status.needsDisplay = true
         titleBar.needsDisplay = true
@@ -521,8 +521,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
-        panel.prompt = "打开文件夹"
-        panel.message = "选择一个放 markdown 的文件夹"
+        panel.prompt = "Choose"
+        panel.message = "Pick a folder that contains markdown files"
         if panel.runModal() == .OK, let picked = panel.url {
             folder = picked
             UserDefaults.standard.set(picked.path, forKey: "lastFolder")
@@ -543,20 +543,20 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         }
         files = found
         if dir == nil {
-            fileList.rows = [.init(title: "选择文件夹…", detail: nil)]
+            fileList.rows = [.init(title: "No folder selected", detail: nil)]
             fileList.selected = -1
             filesCaption.right = "—"
-            filesFooter.text = "未选择文件夹 · ⌘O 打开"
+            filesFooter.text = "No folder · ⌘O to open"
             fileList.needsDisplay = true
             return
         }
         fileList.rows = found.isEmpty
-            ? [.init(title: "此文件夹没有 .md 文件", detail: nil)]
+            ? [.init(title: "No .md files in this folder", detail: nil)]
             : found.map { .init(title: $0.lastPathComponent, detail: nil) }
         fileList.selected = found.firstIndex { $0.standardizedFileURL.path == url?.standardizedFileURL.path } ?? -1
         filesCaption.right = "\(found.count)"
         let dirName = (dir?.lastPathComponent.isEmpty == false ? dir!.lastPathComponent : "~")
-        filesFooter.text = "\(dirName) · \(found.count) 个文件"
+        filesFooter.text = "\(dirName) · \(found.count) files"
     }
 
     // MARK: preview
@@ -616,17 +616,17 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     }
 
     func demoConfirm() {
-        let o = ConfirmOverlay(message: "当前文档还没有保存。",
-                               detail: "放弃更改并打开 field-notes.md？",
-                               ok: "放弃并打开", cancel: "继续编辑") { _ in }
+        let o = ConfirmOverlay(message: "This document has not been saved.",
+                               detail: "Discard changes and open field-notes.md?",
+                               ok: "Discard & Open", cancel: "Keep Editing") { _ in }
         mount(o)
     }
 
     @objc func newDocument(_ sender: Any?) {
         if dirty {
-            let overlay = ConfirmOverlay(message: "当前文档还没有保存。",
-                                         detail: "放弃更改并新建一个空白文档？",
-                                         ok: "放弃并新建", cancel: "继续编辑") { [weak self] ok in
+            let overlay = ConfirmOverlay(message: "This document has not been saved.",
+                                         detail: "Discard changes and start a blank document?",
+                                         ok: "Discard & New", cancel: "Keep Editing") { [weak self] ok in
                 guard ok, let self else { return }
                 self.dirty = false
                 self.newDocument(nil)
@@ -669,7 +669,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
     @objc func saveAs(_ sender: Any?) {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = url?.lastPathComponent ?? "未命名.md"
+        panel.nameFieldStringValue = url?.lastPathComponent ?? "Untitled.md"
         if let md = UTType(filenameExtension: "md") {
             panel.allowedContentTypes = [md]
         }
@@ -748,11 +748,11 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
     @objc func showHelp(_ sender: Any?) {
         let alert = NSAlert()
-        alert.messageText = "快捷键"
+        alert.messageText = "Shortcuts"
         alert.informativeText = """
-        ⌘N 新建   ⌘O 打开   ⌘S 保存   ⇧⌘S 另存为
-        ⌘P 编辑 / 预览       ⌥⌘1–5 切换配色
-        ⌘B 粗体   ⌘I 斜体   ⌘E 行内代码   ⌘K 链接
+        ⌘N New    ⌘O Open    ⌘S Save    ⇧⌘S Save As
+        ⌘P Edit / Preview    ⌥⌘1–5 Theme
+        ⌘B Bold   ⌘I Italic   ⌘E Inline Code   ⌘K Link
         """
         alert.runModal()
     }

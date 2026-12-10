@@ -5,7 +5,7 @@
 
   /* ---------- theme ---------- */
   const THEMES = ['miner', 'byzantine', 'gameboy', 'spectrum', 'paper'];
-  const ORDER  = { miner: '矿工 / MINER', byzantine: '拜占庭 / BYZANTINE', gameboy: '游戏机 / GAMEBOY', spectrum: '光谱 / SPECTRUM', paper: '纸本 / PAPER' };
+  const ORDER  = { miner: 'MINER', byzantine: 'BYZANTINE', gameboy: 'GAMEBOY', spectrum: 'SPECTRUM', paper: 'PAPER' };
 
   function setTheme(name) {
     if (!THEMES.includes(name)) return;
@@ -52,8 +52,8 @@
     closeMenus();
     const act = b.dataset.act;
     if (act === 'delete' || act === 'quit') return openConfirm(b.textContent.trim());
-    if (act === 'help') return toast('帮助：Tab 切换控件 · Esc 关闭面板');
-    toast(`动作 ${act} 尚未接线`);
+    if (act === 'help') return toast('Help: Tab moves between controls · Esc closes panels');
+    toast(`Action ${act} is not wired up yet`);
   }));
 
   /* ---------- tabs ---------- */
@@ -80,11 +80,11 @@
   const dlg = $('#confirm');
   let pending = null;
 
-  function openConfirm(label = '删除条目') {
+  function openConfirm(label = 'Delete entry') {
     if (!dlg) return;
     pending = label;
     const body = $('.dialog-body', dlg);
-    if (body) body.textContent = `条目 001「圣卢修斯·安条克」将从档案库中移除。此操作不可撤销。`;
+    if (body) body.textContent = `Entry 001 “St Lucius of Antioch” will be removed from the archive. This cannot be undone.`;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function closeConfirm() {
@@ -97,7 +97,7 @@
     $$('[data-close]', dlg).forEach(b => b.addEventListener('click', closeConfirm));
     $$('[data-confirm]', dlg).forEach(b => b.addEventListener('click', () => {
       closeConfirm();
-      toast('已删除 1 个条目 · 可通过 [Z] 撤销');
+      toast('Deleted 1 entry · press [Z] to undo');
     }));
     dlg.addEventListener('click', e => { if (e.target === dlg) closeConfirm(); });
   }
@@ -119,7 +119,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2400);
     const status = $('.statusbar b');
-    if (status) status.textContent = '就绪';
+    if (status) status.textContent = 'Ready';
   }
 
   /* ---------- actions ---------- */
@@ -128,12 +128,12 @@
     if (!el) return;
     const act = el.dataset.act;
     if (act === 'delete' || act === 'quit') { e.preventDefault(); return openConfirm(); }
-    if (act === 'save')  { e.preventDefault(); return toast('已保存 · 3 个条目更新'); }
-    if (act === 'apply') { e.preventDefault(); return toast('设置已应用'); }
-    if (act === 'reset') { e.preventDefault(); return toast('已重置为上次保存的状态'); }
-    if (act === 'export'){ e.preventDefault(); return toast('导出 1 张 1024×1024 PNG'); }
-    if (act === 'rand')  { e.preventDefault(); return toast('随机条目：Chapter00.txt'); }
-    if (act === 'help')  { e.preventDefault(); return toast('Tab 切换控件 · 方向键导航 · Esc 关闭'); }
+    if (act === 'save')  { e.preventDefault(); return toast('Saved · 3 entries updated'); }
+    if (act === 'apply') { e.preventDefault(); return toast('Settings applied'); }
+    if (act === 'reset') { e.preventDefault(); return toast('Reset to the last saved state'); }
+    if (act === 'export'){ e.preventDefault(); return toast('Exported 1 × 1024×1024 PNG'); }
+    if (act === 'rand')  { e.preventDefault(); return toast('Random entry: Chapter00.txt'); }
+    if (act === 'help')  { e.preventDefault(); return toast('Tab moves between controls · arrow keys navigate · Esc closes'); }
   });
 
   /* ---------- keyboard ---------- */
@@ -147,10 +147,10 @@
     if (typing) return;
 
     if (e.key >= '1' && e.key <= '3') return showTab(['edit', 'plate', 'log'][+e.key - 1]);
-    if (e.key === 's' || e.key === 'S') { e.preventDefault(); return toast('已保存 · 3 个条目更新'); }
-    if (e.key === 'g' || e.key === 'G') { e.preventDefault(); return toast('像素网格：开'); }
-    if (e.key === 'd' || e.key === 'D') { e.preventDefault(); return toast('抖动填充：开'); }
-    if (e.key === 'F1') { e.preventDefault(); return toast('Tab 切换控件 · 方向键导航 · Esc 关闭'); }
+    if (e.key === 's' || e.key === 'S') { e.preventDefault(); return toast('Saved · 3 entries updated'); }
+    if (e.key === 'g' || e.key === 'G') { e.preventDefault(); return toast('Pixel grid: on'); }
+    if (e.key === 'd' || e.key === 'D') { e.preventDefault(); return toast('Dither fill: on'); }
+    if (e.key === 'F1') { e.preventDefault(); return toast('Tab moves between controls · arrow keys navigate · Esc closes'); }
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const rows = $$('#nav .row');
       const cur  = rows.findIndex(r => r.hasAttribute('aria-selected'));
@@ -161,4 +161,3 @@
     }
   });
 })();
-

@@ -1,25 +1,25 @@
-# 像素写作
+# Tinted writing
 
-一个用 **原生 AppKit** 写的 markdown 编辑器。没有 WebView，没有 Electron。
-每一根线都是 1px，每一个角都是三级台阶。
+A markdown editor written in **native AppKit**. No WebView, no Electron.
+Every line is 1px, every corner is a three-step stair.
 
-## 它遵守的规矩
+## The rules it keeps
 
-- 一像素：边框、下划线、分隔线全部 1px
-- 八的网格：间距只用 4 / 8 / 12 / 16 / 24
-- 离散时间：动效按 83ms 的帧跳，不做插值
+- One pixel: borders, underlines and dividers are all 1px
+- Grid of eight: spacing only 4 / 8 / 12 / 16 / 24
+- Discrete time: animation jumps in 83ms frames, no interpolation
 
-> 文字是这台机器的屏幕，不是纸。
+> Text is the screen of this machine, not paper.
 
-### 试试这些
+### Try this
 
-1. 在左栏点开另一个 `.md`
-2. 按 `⌘P` 切到预览
-3. 在右栏换一套配色
+1. Open another `.md` in the left column
+2. Press `⌘P` to switch to preview
+3. Pick a theme in the right column
 
 ```swift
-let corner: CGFloat = 3   // 台阶角
-let unit: CGFloat = 1     // 一像素
+let corner: CGFloat = 3   // stair corner
+let unit: CGFloat = 1     // one pixel
 ```
 
-粗体 **像这样**，斜体 *像这样*，行内代码 `像这样`，链接 [mektxt.com](https://mektxt.com)。
+Bold **like this**, italic *like this*, inline code `like this`, link [tinted.dev](https://tinted.dev).
