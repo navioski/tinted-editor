@@ -1,4 +1,4 @@
-# PIXEL WRITER
+# TINTED EDITOR
 
 一个原生 macOS markdown 编辑器。AppKit + CoreText，没有 WebView，没有 Electron，没有任何前端框架。
 
@@ -8,8 +8,8 @@
 
 ```bash
 cd app
-./build.sh                      # → build/PixelWriter.app
-open build/PixelWriter.app
+./build.sh                      # → build/TintedEditor.app
+open build/TintedEditor.app
 ```
 
 需要 Xcode 命令行工具。`build.sh` 用 `xcrun --find swiftc` 找编译器、`xcrun --sdk macosx --show-sdk-path` 找 SDK，把模块缓存放在 `build/ModuleCache`，产物是 `.app` 目录并做 ad-hoc 签名。
@@ -17,7 +17,7 @@ open build/PixelWriter.app
 直接运行二进制也行：
 
 ```bash
-./build/PixelWriter.app/Contents/MacOS/PixelWriter --file ../notes/writing.md
+./build/TintedEditor.app/Contents/MacOS/TintedEditor --file ../notes/writing.md
 ```
 
 ## 功能
@@ -42,7 +42,7 @@ open build/PixelWriter.app
 界面按赛博终端重写过一遍，不再只是换色：
 
 - 窗口四周一根 `#FF2BD6` 外框，四角 7px 刻度线，只有 `glow` 主题会画；
-- 标题栏：方点 logo + 洋红 `PIXEL WRITER` + `▸ 文件名`，右侧是描边小标签 `[v0.1 · 12PX]` `[主题]`；
+- 标题栏：方点 logo + 洋红 `TINTED EDITOR` + `▸ 文件名`，右侧是描边小标签 `[v0.1 · 12PX]` `[主题]`；
 - 每个面板标题前有一根 3×14 的强调色竖线，副标题用次要色，尾部是点线 + 右对齐数值；
 - 标签页选中项整条变强调色、底部 3px 粗下划线；
 - 主按钮改为实心强调色 + 反色文字，始终带辉光；

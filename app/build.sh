@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds PIXEL WRITER into build/PixelWriter.app (no Xcode project, just swiftc).
+# Builds TINTED EDITOR into build/TintedEditor.app (no Xcode project, just swiftc).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-APP="$ROOT/build/PixelWriter.app"
+APP="$ROOT/build/TintedEditor.app"
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
 SWIFTC="$(xcrun --find swiftc)"
 ARCH="$(uname -m)"
@@ -16,7 +16,7 @@ echo "• compiling ($ARCH)…"
   -sdk "$SDK" \
   -module-cache-path "$ROOT/build/ModuleCache" \
   -target "$ARCH-apple-macosx14.0" \
-  -o "$APP/Contents/MacOS/PixelWriter" \
+  -o "$APP/Contents/MacOS/TintedEditor" \
   "$ROOT/Sources/"*.swift
 
 cp "$ROOT/Resources/fusion-pixel-12px-proportional-zh_hans.ttf" "$APP/Contents/Resources/"

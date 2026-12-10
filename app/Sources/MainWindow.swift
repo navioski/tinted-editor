@@ -32,9 +32,9 @@ final class PTitleBar: PixelView {
             }
         }
 
-        Draw.textCentered("PIXEL WRITER", in: NSRect(x: x + 18, y: 0, width: 120, height: bounds.height),
+        Draw.textCentered("TINTED EDITOR", in: NSRect(x: x + 18, y: 0, width: 120, height: bounds.height),
                           color: p.accent)
-        var cx = x + 18 + Draw.textSize("PIXEL WRITER").width + 10
+        var cx = x + 18 + Draw.textSize("TINTED EDITOR").width + 10
         Draw.textCentered("▸", in: NSRect(x: cx, y: 0, width: 12, height: bounds.height), color: p.inkMuted)
         cx += 14
         if dirty {
@@ -216,7 +216,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1180, height: 760),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                               backing: .buffered, defer: false)
-        window.title = "PIXEL WRITER"
+        window.title = "TINTED EDITOR"
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = false

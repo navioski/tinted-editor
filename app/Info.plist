@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleName</key>
-	<string>PIXEL WRITER</string>
+	<string>TINTED EDITOR</string>
 	<key>CFBundleDisplayName</key>
-	<string>PIXEL WRITER</string>
+	<string>TINTED EDITOR</string>
 	<key>CFBundleIdentifier</key>
 	<string>dev.local.pixelwriter</string>
 	<key>CFBundleVersion</key>
@@ -15,7 +15,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleExecutable</key>
-	<string>PixelWriter</string>
+	<string>TintedEditor</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>LSMinimumSystemVersion</key>

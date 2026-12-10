@@ -1,8 +1,8 @@
-# mektxt-style
+# TINTED EDITOR
 
-对 MEK.txt（Michael Alexander / [mektxt.com](https://mektxt.com)）**视觉语言**的研究，以及从中重建的一套**软件 UI 工具包**。
+一个原生 macOS markdown 编辑器：文字按语义着色，界面是 1px 像素网格做的。起点是对 MEK.txt（Michael Alexander / [mektxt.com](https://mektxt.com)）视觉语言的研究，现在长成了能用的软件。
 
-- `app/` — **PIXEL WRITER**：原生 macOS markdown 编辑器（AppKit，无 WebView / Electron）
+- `app/` — **TINTED EDITOR**：原生 macOS markdown 编辑器（AppKit，无 WebView / Electron）
 - `STYLE.md` — 他的画（像素画、红蓝圣像、档案图版、textmode）的风格拆解
 - `ui/` — 网页版像素 UI kit（同一套语言的 CSS 实现，可做参考）
 - `refs/` — 研究用的参考图与截图
@@ -12,7 +12,7 @@
 ![编辑器](refs/app-editor.png)
 
 ```bash
-cd app && ./build.sh && open build/PixelWriter.app
+cd app && ./build.sh && open build/TintedEditor.app
 ```
 
 细节见 [`app/README.md`](app/README.md)。

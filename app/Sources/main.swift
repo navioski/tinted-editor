@@ -57,11 +57,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func buildMenus() {
         // App
-        let appMenu = menu("PIXEL WRITER", [
-            item("关于 PIXEL WRITER", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "", NSApp),
+        let appMenu = menu("TINTED EDITOR", [
+            item("关于 TINTED EDITOR", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "", NSApp),
             NSMenuItem.separator(),
-            item("隐藏 PIXEL WRITER", #selector(NSApplication.hide(_:)), "h", NSApp),
-            item("退出 PIXEL WRITER", #selector(NSApplication.terminate(_:)), "q", NSApp),
+            item("隐藏 TINTED EDITOR", #selector(NSApplication.hide(_:)), "h", NSApp),
+            item("退出 TINTED EDITOR", #selector(NSApplication.terminate(_:)), "q", NSApp),
         ])
 
         let file = menu("文件", [
@@ -128,7 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let main = NSMenu(title: "Main")
         main.autoenablesItems = false
-        let appItem = NSMenuItem(title: "PIXEL WRITER", action: nil, keyEquivalent: "")
+        let appItem = NSMenuItem(title: "TINTED EDITOR", action: nil, keyEquivalent: "")
         appItem.submenu = appMenu
         main.addItem(appItem)
         for key in ["文件", "编辑", "格式", "视图", "帮助"] {
